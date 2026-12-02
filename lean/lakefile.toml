@@ -1,5 +1,5 @@
 name = "strata_model"
-defaultTargets = ["StrataModel", "strata-model"]
+defaultTargets = ["StrataModel", "strata-model", "StrataParse", "strata-parse-model"]
 
 [[lean_lib]]
 name = "StrataModel"
@@ -7,3 +7,10 @@ name = "StrataModel"
 [[lean_exe]]
 name = "strata-model"
 root = "Main"
+
+[[lean_lib]]
+name = "StrataParse"
+
+[[lean_exe]]
+name = "strata-parse-model"
+root = "ParseMain"
