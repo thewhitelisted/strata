@@ -24,6 +24,11 @@ use strata_vault::registry::{
     RegistryError, VaultRegistry, VaultStatus, already_registered_dialog,
 };
 
+#[path = "support/image.rs"]
+mod image;
+
+use image::Image;
+
 fn temp_files(dir: &Path) -> Vec<String> {
     let Ok(entries) = fs::read_dir(dir) else {
         return Vec::new();
@@ -1987,7 +1992,10 @@ fn system_volume() {
     );
     let digits = world.folder("123");
     fs::write(digits.join("1"), "x").unwrap();
-    assert!(SystemVolume.is_case_sensitive(&digits).unwrap());
+    assert_eq!(
+        SystemVolume.is_case_sensitive(&digits).unwrap(),
+        !insensitive
+    );
     let upper = world.folder("UPPER");
     assert_eq!(
         SystemVolume.is_case_sensitive(&upper).unwrap(),
@@ -2006,6 +2014,58 @@ fn system_volume() {
             .is_err()
     );
     assert!(folder_paths(&world.root.join("absent")).is_err());
+}
+
+#[test]
+fn an_empty_folder_with_no_ascii_letter_takes_the_case_rule_of_its_ancestors() {
+    let world = World::new();
+    let probe = world.folder("probe");
+    fs::write(probe.join("a.md"), "x").unwrap();
+    let insensitive = fs::metadata(probe.join("A.md")).is_ok();
+    for name in ["\u{65e5}\u{672c}", "123", "123/456", "\u{65e5}\u{672c}/7"] {
+        let folder = world.folder(name);
+        assert_eq!(
+            SystemVolume.is_case_sensitive(&folder).unwrap(),
+            !insensitive,
+            "{name}"
+        );
+    }
+}
+
+#[test]
+fn a_volume_with_nothing_to_probe_is_taken_as_case_insensitive() {
+    let world = World::new();
+    for filesystem in ["APFS", "Case-sensitive APFS"] {
+        let image = Image::attach(&world.root, filesystem, "123");
+        assert_ne!(
+            fs::metadata(&image.mount).unwrap().dev(),
+            fs::metadata(&world.root).unwrap().dev()
+        );
+        assert!(
+            !SystemVolume.is_case_sensitive(&image.mount).unwrap(),
+            "{filesystem}"
+        );
+        let digits = image.mount.join("456");
+        fs::create_dir(&digits).unwrap();
+        fs::write(digits.join("7"), "x").unwrap();
+        assert!(
+            !SystemVolume.is_case_sensitive(&digits).unwrap(),
+            "{filesystem}"
+        );
+        let nested = image.mount.join("Abc/123");
+        fs::create_dir_all(&nested).unwrap();
+        assert_eq!(
+            SystemVolume.is_case_sensitive(&nested).unwrap(),
+            filesystem.starts_with("Case"),
+            "{filesystem}"
+        );
+        fs::write(digits.join("a.md"), "x").unwrap();
+        assert_eq!(
+            SystemVolume.is_case_sensitive(&digits).unwrap(),
+            filesystem.starts_with("Case"),
+            "{filesystem}"
+        );
+    }
 }
 
 #[test]

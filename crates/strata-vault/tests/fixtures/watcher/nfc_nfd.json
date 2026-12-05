@@ -1,0 +1,1 @@
+{"case":"nfc_nfd","before":[],"after":[{"path":"café.md","ino":67904673,"kind":"file","size":7,"mtime_ns":1796259076303549038,"ctime_ns":1796259076303549038}],"batches":[[{"path":"café.md","flags":"Created|InodeMetaMod|Modified|XattrMod|IsFile","ino":67904673}]]}

@@ -1,0 +1,1 @@
+{"case":"move_out","before":[{"path":"x.md","ino":67904153,"kind":"file","size":7,"mtime_ns":1796259046504067895,"ctime_ns":1796259046504067895}],"after":[],"batches":[[{"path":"x.md","flags":"Created|Renamed|Modified|XattrMod|IsFile","ino":67904153}]]}

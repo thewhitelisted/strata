@@ -1,9 +1,16 @@
 name = "strata_model"
-defaultTargets = ["StrataModel", "strata-model"]
+defaultTargets = ["StrataModel", "strata-model", "StrataWatch"]
 
 [[lean_lib]]
 name = "StrataModel"
 
+[[lean_lib]]
+name = "StrataWatch"
+
 [[lean_exe]]
 name = "strata-model"
 root = "Main"
+
+[[lean_exe]]
+name = "strata-watch-model"
+root = "WatchMain"

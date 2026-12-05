@@ -151,11 +151,17 @@ impl Volume for SystemVolume {
     }
 
     fn is_case_sensitive(&self, folder: &Path) -> io::Result<bool> {
-        let dev = fs::metadata(folder)?.dev();
-        if let Some(answer) = case_probe(folder, dev)? {
-            return Ok(answer);
+        let folder = fs::canonicalize(folder)?;
+        let dev = fs::metadata(&folder)?.dev();
+        for ancestor in folder.ancestors() {
+            if fs::symlink_metadata(ancestor)?.dev() != dev {
+                break;
+            }
+            if let Some(answer) = case_probe(ancestor, dev)? {
+                return Ok(answer);
+            }
         }
-        let mut stack = vec![folder.to_owned()];
+        let mut stack = vec![folder];
         while let Some(dir) = stack.pop() {
             for entry in fs::read_dir(&dir)? {
                 let entry = entry?;
@@ -167,7 +173,7 @@ impl Volume for SystemVolume {
                 }
             }
         }
-        Ok(true)
+        Ok(false)
     }
 }
 

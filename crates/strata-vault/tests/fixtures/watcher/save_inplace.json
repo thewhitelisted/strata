@@ -1,0 +1,1 @@
+{"case":"save_inplace","before":[{"path":"a.md","ino":67904433,"kind":"file","size":7,"mtime_ns":1796259060915283288,"ctime_ns":1796259060915283288}],"after":[{"path":"a.md","ino":67904433,"kind":"file","size":4,"mtime_ns":1796259061852909346,"ctime_ns":1796259061852909346}],"batches":[[{"path":"a.md","flags":"Created|InodeMetaMod|Modified|XattrMod|IsFile","ino":67904433}]]}

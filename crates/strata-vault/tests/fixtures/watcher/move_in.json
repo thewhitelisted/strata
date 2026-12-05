@@ -1,0 +1,1 @@
+{"case":"move_in","before":[],"after":[{"path":"x.md","ino":67904143,"kind":"file","size":7,"mtime_ns":1796259044112085487,"ctime_ns":1796259045043170328}],"batches":[[{"path":"x.md","flags":"Renamed|IsFile","ino":67904143}]]}

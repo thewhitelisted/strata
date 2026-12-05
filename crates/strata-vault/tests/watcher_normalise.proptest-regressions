@@ -1,0 +1,14 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 2fad69d445d717f4bc9fd9c52420fea7201b5572b643cc570a77b8f1f9048050 # shrinks to setup = [CreateFile(0, 4), CaseRename(0), Symlink(0, 0), CaseRename(29), Symlink(0, 1)], pick = 32, dest = 0, name = 4, split = true
+cc ea36ec1a6488b940566b602e7193451a30e9d7a160b5cc28b3e714abd20730bf # shrinks to volfs = false, setup = [MoveIn(0, 0), Mkdir(0, 1), CreateFile(0, 0), Remove(52)], steps = [Op(MoveIn(0, 2)), Op(Mkdir(34, 0)), Op(CreateFile(2, 0)), Op(CreateFile(51, 0)), Op(CaseRename(30)), Flush(2), Op(CaseRename(0))]
+cc 2836528b70ef1196c1fe57e42f69d43d90aeb851219c22806c1a9e84d2e310c1 # shrinks to volfs = false, setup = [MoveIn(0, 0), CreateFile(44, 1), Rename(1, 6, 5), MoveOut(58), MoveOut(8)], steps = [Op(Symlink(5, 0)), Op(Rename(43, 20, 1)), Op(HardLink(3, 13, 1)), Op(Rename(21, 2, 0)), Op(CreateFile(0, 0))]
+cc 721e1b4546c1c21992ac87520ea82fe879e0a8982ad74f0d893d07cf6d15e284 # shrinks to setup = [CreateFile(0, 0), HardLink(0, 0, 3), Symlink(0, 5), MoveOut(9), CaseRename(29)], pick = 13, dest = 0, name = 3, split = false
+cc 0bec5fd95777f14da26ccec4dae431ff3385c91c5370d3fd2a9b03eff0bbd6f8 # shrinks to volfs = false, setup = [], steps = [Op(MoveIn(0, 0)), Op(Rename(4, 5, 1)), Op(MoveIn(0, 1)), Op(Symlink(5, 2)), Op(Mkdir(20, 3)), Op(Symlink(57, 2)), Op(Mkdir(8, 5)), Flush(2), Flush(3), Op(HardLink(32, 57, 5)), Op(Remove(11))]
+cc f55e1c1fc9eac222abb97a78bce8b545bb466dbcc47db247e07813d8d60f88d8 # dir over empty dir, symlink child, split = true; destination touched first
+cc da93fe13d24d67f208fb8be46665ad885da36efde015ea9d997c3c724afa1b26 # shrinks to volfs = false, setup = [MoveIn(14, 0), Remove(6), MoveIn(0, 6), Mkdir(25, 5), CaseRename(11)], pick = 21, dest = 30, name = 5
+cc c40d3d6abd7a0478e6cfec88ecb279988e622e32541fe29e3df3245aac8cecb9 # shrinks to (volfs, setup, choice) = (false, [Mkdir(9, 6)], 13)
